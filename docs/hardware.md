@@ -66,5 +66,6 @@ The G29 is a finished retail product and ours is a hand-built prototype, but it 
 On the hackathon rig, the Leonardo talked to the PC as a USB game controller through the EMC Utility. This repo looks at the logging side separately: the microcontroller streams its readings as small framed packets over serial, and a Python host decodes, checks and records them, independent of whatever game is running.
 
 `firmware/sim_telemetry_reference/` is a reference sketch written for this repo. It uses the same sensor set as the rig (encoder steering, three pedals, two shifter switches) and emits the frame format in [`protocol.py`](../src/sim_telemetry/protocol.py). It is not the firmware we ran at SIH, and it hasn't been flashed to the rig.
+there is no mention of esp systems
 
 The current frame has no clutch field. Adding it means bumping the payload version, which is on the list of next steps.
