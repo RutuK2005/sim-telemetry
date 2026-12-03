@@ -28,8 +28,6 @@ def main() -> None:
     for pos in range(0, len(data), args.chunk):
         decoded += len(parser.feed(data[pos : pos + args.chunk]))
     elapsed = time.perf_counter() - start
-
-    # 115200 baud with 8N1 framing = 10 bits per byte on the wire.
     link_fps = 115200 / 10 / FRAME_SIZE
     print(f"python {platform.python_version()} on {platform.system()} {platform.machine()}")
     print(f"decoded {decoded} frames ({len(data) / 1e6:.1f} MB) in {elapsed:.2f} s")
